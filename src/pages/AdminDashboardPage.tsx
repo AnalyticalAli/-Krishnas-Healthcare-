@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useNavigate, useSearchParams } from "react-router-dom"
+import { useSearchParams } from "react-router-dom"
 import AdminLayout, { type AdminTab } from "@/components/admin/AdminLayout"
 import PlanDashboard from "@/components/admin/plans/PlanDashboard"
 import LifestyleHub from "@/components/admin/questionnaires/LifestyleHub"
@@ -8,7 +8,6 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Input } from "@/components/ui/input"
-import { Separator } from "@/components/ui/separator"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Progress } from "@/components/ui/progress"
 import { Users, UserCheck, TrendingUp, IndianRupee, Search, CircleCheck as CheckCircle, Circle as XCircle, Clock, ChevronRight, Download, CircleAlert as AlertCircle, Star, Calendar, ListFilter as Filter, Eye, Trash2 } from "lucide-react"
@@ -50,7 +49,6 @@ const SETTLEMENTS = [
 ]
 
 export default function AdminDashboardPage() {
-  const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const tabParam = searchParams.get("tab") as AdminTab | null
   const [activeTab, setActiveTab] = useState<AdminTab>(
